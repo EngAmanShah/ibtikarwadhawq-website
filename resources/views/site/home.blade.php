@@ -30,8 +30,8 @@
     </div>
     <div class="hero-board">
       <div class="material-card primary"><img alt="{{ setting('home_hero_title') }} — {{ setting('brand_name') }}" decoding="async" fetchpriority="high" src="{{ media($hero1) }}"@if($hero1Dims) width="{{ $hero1Dims['width'] }}" height="{{ $hero1Dims['height'] }}"@endif{!! img_srcset($hero1) !!} sizes="(max-width: 768px) 92vw, 560px" /></div>
-      <div class="material-card secondary"><img alt="{{ setting('brand_name') }}" decoding="async" src="{{ media($hero2) }}"@if($hero2Dims) width="{{ $hero2Dims['width'] }}" height="{{ $hero2Dims['height'] }}"@endif{!! img_srcset($hero2) !!} sizes="(max-width: 768px) 40vw, 250px" /></div>
-      <div class="material-card third"><img alt="واجهة {{ setting('brand_name') }}" decoding="async" src="{{ media($hero3) }}"@if($hero3Dims) width="{{ $hero3Dims['width'] }}" height="{{ $hero3Dims['height'] }}"@endif{!! img_srcset($hero3) !!} sizes="(max-width: 768px) 34vw, 210px" /></div>
+      <div class="material-card secondary"><img alt="تصميم داخلي وديكور من تنفيذ {{ setting('brand_name') }}" decoding="async" src="{{ media($hero2) }}"@if($hero2Dims) width="{{ $hero2Dims['width'] }}" height="{{ $hero2Dims['height'] }}"@endif{!! img_srcset($hero2) !!} sizes="(max-width: 768px) 40vw, 250px" /></div>
+      <div class="material-card third"><img alt="تشطيب واجهة فيلا من تنفيذ {{ setting('brand_name') }}" decoding="async" src="{{ media($hero3) }}"@if($hero3Dims) width="{{ $hero3Dims['width'] }}" height="{{ $hero3Dims['height'] }}"@endif{!! img_srcset($hero3) !!} sizes="(max-width: 768px) 34vw, 210px" /></div>
     </div>
   </div>
 </section>
@@ -47,7 +47,7 @@
       <div class="section-actions"><a class="btn btn-primary" href="{{ url('/about') }}">{{ setting('home_about_btn') }} <i class="fa-solid fa-arrow-left"></i></a></div>
     </div>
     <div class="about-profile-image about-img equal-frame-media" data-reveal="">
-      <img alt="{{ setting('site_name') }}" loading="lazy" decoding="async" src="{{ media(setting('home_about_image')) }}"@if($d = media_dimensions(setting('home_about_image'))) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset(setting('home_about_image')) !!} sizes="(max-width: 900px) 92vw, 747px" />
+      <img alt="مشروع تشطيب من تنفيذ {{ setting('site_name') }} في المنطقة الشرقية" loading="lazy" decoding="async" src="{{ media(setting('home_about_image')) }}"@if($d = media_dimensions(setting('home_about_image'))) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset(setting('home_about_image')) !!} sizes="(max-width: 900px) 92vw, 747px" />
     </div>
   </div>
 </section>
@@ -125,7 +125,7 @@
 @if(\App\Models\Setting::enabled('home_show_details'))
 <section class="section details-finishing">
   <div class="container detail-band" data-reveal="">
-    <img alt="{{ setting('home_details_label') }}" loading="lazy" decoding="async" src="{{ media(setting('home_details_image')) }}"@if($d = media_dimensions(setting('home_details_image'))) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset(setting('home_details_image')) !!} sizes="(max-width: 900px) 92vw, 817px" />
+    <img alt="{{ setting('home_details_label') }} — تشطيب داخلي فاخر" loading="lazy" decoding="async" src="{{ media(setting('home_details_image')) }}"@if($d = media_dimensions(setting('home_details_image'))) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset(setting('home_details_image')) !!} sizes="(max-width: 900px) 92vw, 817px" />
     <div class="detail-copy">
       <div class="section-label"><i class="fa-solid fa-eye" style="margin-left:6px"></i> {{ setting('home_details_label') }}</div>
       <h2 class="section-title">{{ setting('home_details_title') }}</h2>
@@ -146,7 +146,7 @@
     <div class="section-head" data-reveal="">
       <div>
         <div class="section-label"><i class="fa-solid fa-newspaper" style="margin-left:6px"></i> المقالات والنصائح</div>
-        <h2 class="section-title">نصائح عملية في التصميم الداخلي والتشطيب</h2>
+        <h2 class="section-title">نصائح التشطيب والتصميم الداخلي في المنطقة الشرقية</h2>
         <p class="section-desc">دليلك لتصميم داخلي عملي وجميل، واختيار الخامات والدهانات والأرضيات المناسبة لأجواء المنطقة الشرقية.</p>
       </div>
     </div>
