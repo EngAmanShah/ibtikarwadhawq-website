@@ -53,7 +53,9 @@
 @endif
 <link as="font" crossorigin href="{{ asset('assets/fonts/NotoKufiArabic-Regular.woff2') }}" rel="preload" type="font/woff2" />
 <link as="font" crossorigin href="{{ asset('assets/fonts/NotoKufiArabic-Bold.woff2') }}" rel="preload" type="font/woff2" />
-<link href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}" rel="stylesheet" />
+{{-- الأيقونات ليست ضرورية للرسم الأول: تُحمَّل دون حجب العرض --}}
+<link href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}" rel="stylesheet" /></noscript>
 @stack('head')
 <link href="{{ asset('assets/css/style.css') }}?v={{ @filemtime(public_path('assets/css/style.css')) }}" rel="stylesheet" />
 @if($primary && ($primary !== '#bfa27e' || $primaryDark !== '#a88c66'))

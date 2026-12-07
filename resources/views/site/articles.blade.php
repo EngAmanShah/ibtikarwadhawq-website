@@ -17,7 +17,7 @@
     </div>
     <div class="article-grid">
       @foreach($articles as $a)
-        @include('site.partials.article-card', ['a' => $a])
+        @include('site.partials.article-card', ['a' => $a, 'headingTag' => 'h2', 'eager' => $loop->first])
       @endforeach
     </div>
   </div>

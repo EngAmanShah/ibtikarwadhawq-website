@@ -60,44 +60,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (window.jQuery && jQuery.fn.slick && jQuery(".finishing-track").length) {
-    const $finishingTrack = jQuery(".finishing-track");
-
-    if ($finishingTrack.hasClass("slick-initialized")) {
-      $finishingTrack.slick("unslick");
-    }
-
-    $finishingTrack.slick({
-      rtl: false,
-      infinite: true,
-      slidesToShow: 5,
-      slidesToScroll: 1,
-      autoplay: true,
-      autoplaySpeed: 0,
-      speed: 5200,
-      cssEase: "linear",
-      arrows: false,
-      dots: false,
-      pauseOnHover: false,
-      pauseOnFocus: false,
-      swipe: true,
-      draggable: true,
-      variableWidth: false,
-      responsive: [
-        { breakpoint: 1024, settings: { slidesToShow: 4 } },
-        { breakpoint: 768, settings: { slidesToShow: 3 } },
-        { breakpoint: 520, settings: { slidesToShow: 2 } }
-      ]
-    });
-
-    // الشرائح المخفية عن قارئات الشاشة يجب ألا تكون قابلة للتركيز بلوحة المفاتيح
-    const syncSlideFocus = () => {
-      $finishingTrack.find(".slick-slide").each(function () {
-        this.setAttribute("tabindex", this.getAttribute("aria-hidden") === "true" ? "-1" : "0");
-      });
-    };
-    syncSlideFocus();
-    $finishingTrack.on("afterChange", syncSlideFocus);
-  }
-
 });

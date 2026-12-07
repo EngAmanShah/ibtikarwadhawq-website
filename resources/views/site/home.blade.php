@@ -11,8 +11,6 @@
 @endphp
 
 @push('head')
-<link href="{{ asset('assets/vendor/lib/slick.min.css') }}?v={{ @filemtime(public_path('assets/vendor/lib/slick.min.css')) }}" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link href="{{ asset('assets/vendor/lib/slick.min.css') }}" rel="stylesheet" /></noscript>
 @if($hero1Srcset)
 <link as="image" fetchpriority="high" href="{{ media($hero1) }}" imagesizes="(max-width: 768px) 92vw, 560px" imagesrcset="{{ $hero1Srcset }}" rel="preload" />
 @endif
@@ -21,7 +19,7 @@
 @section('content')
 <section class="hero">
   <div class="container hero-layout">
-    <div class="hero-copy" data-reveal="">
+    <div class="hero-copy">
       <span class="eyebrow">{{ setting('home_hero_eyebrow') }}</span>
       <h1>{{ setting('home_hero_title') }}</h1>
       <p>{{ setting('home_hero_text') }}</p>
@@ -30,7 +28,7 @@
         <a class="btn btn-soft" href="{{ url('/contact') }}"><i class="fa-solid fa-comment-dots"></i> {{ setting('home_hero_btn2') }}</a>
       </div>
     </div>
-    <div class="hero-board" data-reveal="">
+    <div class="hero-board">
       <div class="material-card primary"><img alt="{{ setting('home_hero_title') }} — {{ setting('brand_name') }}" decoding="async" fetchpriority="high" src="{{ media($hero1) }}"@if($hero1Dims) width="{{ $hero1Dims['width'] }}" height="{{ $hero1Dims['height'] }}"@endif{!! img_srcset($hero1) !!} sizes="(max-width: 768px) 92vw, 560px" /></div>
       <div class="material-card secondary"><img alt="{{ setting('brand_name') }}" decoding="async" src="{{ media($hero2) }}"@if($hero2Dims) width="{{ $hero2Dims['width'] }}" height="{{ $hero2Dims['height'] }}"@endif{!! img_srcset($hero2) !!} sizes="(max-width: 768px) 40vw, 250px" /></div>
       <div class="material-card third"><img alt="واجهة {{ setting('brand_name') }}" decoding="async" src="{{ media($hero3) }}"@if($hero3Dims) width="{{ $hero3Dims['width'] }}" height="{{ $hero3Dims['height'] }}"@endif{!! img_srcset($hero3) !!} sizes="(max-width: 768px) 34vw, 210px" /></div>
@@ -84,10 +82,15 @@
       </div>
     </div>
   </div>
-  <div aria-label="{{ setting('home_finishing_label') }}" class="finishing-slider" dir="ltr">
-    <div class="finishing-track">
-      @foreach($slides as $slide)
-        <div class="finish-card"><img alt="{{ $slide->title }}" loading="lazy" decoding="async" src="{{ media($slide->image) }}"@if($d = media_dimensions($slide->image)) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset($slide->image) !!} sizes="(max-width: 768px) 45vw, 250px" /><h3>{{ $slide->title }}</h3></div>
+  {{-- شريط متحرك بـ CSS فقط: المجموعة الثانية نسخة للتكرار السلس ومخفية عن قارئات الشاشة --}}
+  <div aria-label="{{ setting('home_finishing_label') }}" class="finishing-slider" dir="ltr" role="region">
+    <div class="finishing-track" style="--marquee-duration: {{ max(20, $slides->count() * 5.2) }}s">
+      @foreach([false, true] as $isCopy)
+      <div class="finishing-set"@if($isCopy) aria-hidden="true"@endif>
+        @foreach($slides as $slide)
+          <div class="finish-card"><img alt="{{ $isCopy ? '' : $slide->title }}" loading="lazy" decoding="async" src="{{ media($slide->image) }}"@if($d = media_dimensions($slide->image)) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset($slide->image) !!} sizes="(max-width: 520px) 50vw, (max-width: 768px) 34vw, (max-width: 1024px) 25vw, 20vw" /><h3>{{ $slide->title }}</h3></div>
+        @endforeach
+      </div>
       @endforeach
     </div>
   </div>
@@ -107,7 +110,10 @@
       @foreach($clients as $c)
         <div class="client-logo-wrap">
           @if($c->url)<a href="{{ $c->url }}" target="_blank" rel="noopener">@endif
+          @php $logoWebp = preg_replace('/\.(png|jpe?g)$/i', '.webp', (string) $c->logo); @endphp
+          @if($logoWebp !== $c->logo && is_file(public_path(ltrim($logoWebp, '/'))))<picture><source srcset="{{ media($logoWebp) }}" type="image/webp">@endif
           <img alt="{{ $c->name }}" loading="lazy" decoding="async" src="{{ media($c->logo) }}"@if($d = media_dimensions($c->logo)) width="{{ $d['width'] }}" height="{{ $d['height'] }}"@endif{!! img_srcset($c->logo) !!} sizes="(max-width: 768px) 30vw, 190px" />
+          @if($logoWebp !== $c->logo && is_file(public_path(ltrim($logoWebp, '/'))))</picture>@endif
           @if($c->url)</a>@endif
         </div>
       @endforeach
@@ -171,8 +177,3 @@
 </section>
 @endif
 @endsection
-
-@push('scripts')
-<script defer src="{{ asset('assets/vendor/lib/jquery.min.js') }}?v={{ @filemtime(public_path('assets/vendor/lib/jquery.min.js')) }}"></script>
-<script defer src="{{ asset('assets/vendor/lib/slick.min.js') }}?v={{ @filemtime(public_path('assets/vendor/lib/slick.min.js')) }}"></script>
-@endpush
