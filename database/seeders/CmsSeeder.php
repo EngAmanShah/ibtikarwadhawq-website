@@ -47,7 +47,7 @@ class CmsSeeder extends Seeder
 
         $cards = [
             'finishing' => ['خدمات التشطيبات', 'لياسة، سيراميك، دهانات وعزل', 'fa-trowel-bricks', 'assets/images/services/finishing.webp', 'تنفيذ تشطيبات متكاملة تشمل اللياسة والسيراميك والدهانات والجبس بورد والسباكة والكهرباء بدقة عالية.'],
-            'decoration' => ['خدمات التصميم والديكور', 'تصميم داخلي وتنفيذ ديكور', 'fa-wand-magic-sparkles', 'assets/images/service-details/interior-design-01.webp', 'تصميم وتنفيذ ديكورات داخلية تجمع بين الذوق العملي وتناسق الخامات والإضاءة وتوزيع العناصر.'],
+            'decoration' => ['خدمات التصميم والديكور', 'تصميم داخلي وتنفيذ ديكور', 'fa-wand-magic-sparkles', 'assets/images/service-details/interior-design-01.webp', 'خدمات التصميم الداخلي وتنفيذ الديكور للفلل والشقق والمكاتب والمحلات في الجبيل والمنطقة الشرقية، مع تنسيق الخامات والإضاءة.'],
             'woodworks' => ['خدمات الأخشاب والأبواب', 'أبواب، خزائن وأعمال خشبية', 'fa-door-open', 'assets/images/service-details/wpc-pvc-doors-works.webp', 'توريد وتنفيذ أعمال خشبية وأبواب داخلية بمقاسات دقيقة وتشطيبات مناسبة لطبيعة كل مساحة.'],
             'landscape' => ['اعمال الاندسكيب', 'تنسيق حدائق وشلالات وري', 'fa-seedling', 'assets/images/service-details/landscape-design-and-execution.webp', 'تصميم وتنفيذ الحدائق والشلالات وشبكات الري والممرات والجلسات الخارجية بجودة عملية ومظهر متناسق.'],
         ];
