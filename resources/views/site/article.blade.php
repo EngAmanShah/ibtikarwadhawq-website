@@ -1,6 +1,14 @@
 @extends('site.layout')
 
-@php use App\Support\Articles; $img = $article['image']; @endphp
+@php
+  use App\Support\Articles;
+  use App\Support\InternalLinks;
+  $img = $article['image'];
+  $pillar = InternalLinks::pillar($article['slug']);
+  $children = InternalLinks::children($article['slug']);
+  $citySlug = InternalLinks::cityFor($article['slug']);
+  $cityInfo = $citySlug ? InternalLinks::CITIES[$citySlug] : null;
+@endphp
 
 @section('content')
 <section class="sp-hero article-hero">
@@ -29,6 +37,15 @@
   <div class="container article-layout">
     <article class="article-body">
       <p class="article-intro">{!! Articles::format($article['intro']) !!}</p>
+
+      @if($pillar)
+        <p class="article-pillar"><i class="fa-solid fa-bookmark"></i> {{ $pillar['lead'] }} <a href="{{ url($pillar['url']) }}">{{ $pillar['anchor'] }}</a>.</p>
+      @endif
+      @if(count($children))
+        <p class="article-pillar"><i class="fa-solid fa-location-dot"></i> حسب مدينتك:
+          @foreach($children as $c)<a href="{{ url('/articles/' . $c['slug']) }}">{{ $c['keyword'] ?? $c['title'] }}</a>@if(! $loop->last) · @endif @endforeach
+        </p>
+      @endif
 
       <nav class="article-toc" aria-label="محتويات المقال">
         <strong><i class="fa-solid fa-list-ul"></i> محتويات المقال</strong>
@@ -72,6 +89,18 @@
         <a class="sp-btn-primary" href="{{ url('/contact') }}"><i class="fa-solid fa-paper-plane"></i> اطلب معاينة</a>
         @if($service)
           <a class="article-service-link" href="{{ url('/services/' . $service->slug) }}"><i class="{{ fa($service->icon) }}"></i> {{ $service->title }}</a>
+        @endif
+      </div>
+      <div class="article-cta article-city">
+        <i class="fa-solid fa-map-location-dot"></i>
+        @if($cityInfo)
+          <h3>خدماتنا في {{ $cityInfo['name'] }}</h3>
+          <a class="article-service-link" href="{{ url('/locations/' . $citySlug) }}"><i class="fa-solid fa-location-dot"></i> ديكور {{ $cityInfo['name'] }}</a>
+        @else
+          <h3>نخدم المنطقة الشرقية</h3>
+          @foreach(InternalLinks::CITIES as $s => $c)
+            <a class="article-service-link" href="{{ url('/locations/' . $s) }}"><i class="fa-solid fa-location-dot"></i> ديكور {{ $c['name'] }}</a>
+          @endforeach
         @endif
       </div>
     </aside>

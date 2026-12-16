@@ -7,7 +7,7 @@
     <div class="section-head" data-reveal="">
       <div>
         <div class="section-label"><i class="fa-solid fa-briefcase" style="margin-left:6px;"></i> {{ setting('services_label') }}</div>
-        <h2 class="section-title">{{ setting('services_title') }}</h2>
+        <h1 class="section-title">{{ setting('services_title') }}</h1>
         <p class="section-desc">{{ setting('services_desc') }}</p>
       </div>
     </div>
@@ -19,4 +19,6 @@
   </div>
 </section>
 </section>
+
+@include('site.partials.city-links', ['topic' => 'تشطيب وديكور', 'title' => 'خدماتنا حسب المدينة'])
 @endsection

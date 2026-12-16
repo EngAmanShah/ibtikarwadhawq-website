@@ -42,6 +42,9 @@
   @endforeach
 </section>
 
+@php $topic = \App\Support\InternalLinks::SERVICE_TOPIC[$service->slug] ?? 'ديكور'; @endphp
+@include('site.partials.city-links', ['topic' => $topic, 'title' => $service->title . ' في الجبيل والدمام والأحساء'])
+
 @if($service->cta_text)
 <section class="sp-contact-strip">
   <div class="container">

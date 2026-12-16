@@ -2,10 +2,10 @@
 
 @php
   $cityArticles = [
-    'hofuf'    => ['decoration-hofuf-ahsa', 'gypsum-board-hofuf', 'kitchen-design-ahsa', 'wallpaper-ahsa'],
-    'jubail'   => ['decoration-company-jubail', 'gypsum-jubail', 'bedroom-decoration-jubail', 'finishing-contractor-jubail'],
-    'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'bedroom-decoration-ahsa', 'wallpaper-ahsa'],
-    'dammam'   => ['painting-ahsa', 'landscaping-ahsa', 'ceramics-jubail', 'home-finishing-steps'],
+    'hofuf'    => ['decoration-hofuf-ahsa', 'decor-company-ahsa', 'interior-design-ahsa', 'gypsum-board-hofuf', 'kitchen-design-ahsa', 'finishing-price-ahsa'],
+    'jubail'   => ['decoration-company-jubail', 'interior-design-jubail', 'decor-shop-jubail', 'gypsum-jubail', 'wardrobes-jubail', 'finishing-contractor-jubail'],
+    'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'bedroom-decoration-ahsa', 'villa-finishing-ahsa', 'flooring-ahsa', 'wallpaper-ahsa'],
+    'dammam'   => ['home-finishing-steps', 'gypsum-board-guide', 'built-in-wardrobes-guide', 'practical-beautiful-interior-design', 'paint-for-hot-humid-climate', 'ceramic-vs-porcelain-flooring'],
   ];
   $relatedSlugs = $cityArticles[$slug] ?? [];
   $relatedArticles = \App\Support\Articles::all()->filter(fn($a) => in_array($a['slug'], $relatedSlugs))->values();
@@ -113,6 +113,8 @@
   </div>
 </section>
 @endif
+
+@include('site.partials.city-links', ['topic' => 'ديكور', 'title' => 'نخدم أيضًا مدنًا أخرى في المنطقة الشرقية', 'except' => $slug])
 
 <section class="sp-contact-strip">
   <div class="container">

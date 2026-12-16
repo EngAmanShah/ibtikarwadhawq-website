@@ -199,7 +199,9 @@ class Schema
                 'longitude' => (float) $lng,
             ] : null,
             'hasMap'          => $mapUrl ?: null,
-            'openingHours'    => $openingHours ?: null,
+            'openingHours'    => $openingHours !== ''
+                ? array_values(array_filter(array_map('trim', explode(',', $openingHours))))
+                : null,
             'priceRange'      => $priceRange ?: null,
             'foundingDate'    => $foundingYear ?: null,
             'areaServed'      => array_map(fn ($city) => ['@type' => 'City', 'name' => $city], $areas),

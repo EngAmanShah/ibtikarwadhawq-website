@@ -173,6 +173,8 @@
       @endforeach
       @if(setting('whatsapp_main'))<a href="https://wa.me/{{ preg_replace('/\D+/', '', setting('whatsapp_main')) }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>واتساب مباشر</a>@endif
       @if(setting('email'))<a href="mailto:{{ setting('email') }}"><i class="fa-solid fa-envelope"></i>{{ setting('email') }}</a>@endif
+      @if(setting('working_hours_text'))<span><i class="fa-regular fa-clock"></i>{{ setting('working_hours_text') }}</span>@endif
+      @if(setting('seo_map_url'))<a href="{{ setting('seo_map_url') }}" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i>موقعنا على خرائط جوجل</a>@endif
     </div>
   </div>
   <div class="footer-bottom">
