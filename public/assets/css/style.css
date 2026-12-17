@@ -5031,7 +5031,7 @@ button,
 .article-pillar a { color: var(--primary-dark); font-weight: 700; }
 .city-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px;
   margin-top: 24px;
 }
@@ -5053,5 +5053,4 @@ button,
 .city-link span { display: flex; flex-direction: column; }
 .city-link strong { font-size: 1rem; }
 .city-link small { color: var(--muted); font-size: .8rem; }
-@media (max-width: 1000px) { .city-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px)  { .city-links { grid-template-columns: 1fr; } }

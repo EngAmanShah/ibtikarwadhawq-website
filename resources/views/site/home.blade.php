@@ -140,7 +140,7 @@
 </section>
 @endif
 
-@include('site.partials.city-links', ['topic' => 'ديكور وتشطيب', 'title' => 'ديكور وتشطيب في الجبيل والدمام والهفوف والمبرز'])
+@include('site.partials.city-links', ['topic' => 'ديكور وتشطيب', 'title' => 'ديكور وتشطيب في الجبيل والدمام والخبر والأحساء'])
 
 @if(! empty($articles) && $articles->count())
 <section class="section">

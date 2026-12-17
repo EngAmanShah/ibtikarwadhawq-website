@@ -157,6 +157,7 @@
       <a href="{{ url('/locations/jubail') }}">ديكور الجبيل</a>
       <a href="{{ url('/locations/mubarraz') }}">ديكور المبرز</a>
       <a href="{{ url('/locations/dammam') }}">ديكور الدمام</a>
+      <a href="{{ url('/locations/khobar') }}">ديكور الخبر</a>
     </div>
     <div class="footer-col">
       <h3>الخدمات</h3>

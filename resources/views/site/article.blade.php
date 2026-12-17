@@ -42,7 +42,7 @@
         <p class="article-pillar"><i class="fa-solid fa-bookmark"></i> {{ $pillar['lead'] }} <a href="{{ url($pillar['url']) }}">{{ $pillar['anchor'] }}</a>.</p>
       @endif
       @if(count($children))
-        <p class="article-pillar"><i class="fa-solid fa-location-dot"></i> حسب مدينتك:
+        <p class="article-pillar"><i class="fa-solid fa-location-dot"></i> اقرأ أيضًا:
           @foreach($children as $c)<a href="{{ url('/articles/' . $c['slug']) }}">{{ $c['keyword'] ?? $c['title'] }}</a>@if(! $loop->last) · @endif @endforeach
         </p>
       @endif

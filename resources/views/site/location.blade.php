@@ -2,10 +2,11 @@
 
 @php
   $cityArticles = [
-    'hofuf'    => ['decoration-hofuf-ahsa', 'decor-company-ahsa', 'interior-design-ahsa', 'gypsum-board-hofuf', 'kitchen-design-ahsa', 'finishing-price-ahsa'],
-    'jubail'   => ['decoration-company-jubail', 'interior-design-jubail', 'decor-shop-jubail', 'gypsum-jubail', 'wardrobes-jubail', 'finishing-contractor-jubail'],
-    'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'bedroom-decoration-ahsa', 'villa-finishing-ahsa', 'flooring-ahsa', 'wallpaper-ahsa'],
-    'dammam'   => ['home-finishing-steps', 'gypsum-board-guide', 'built-in-wardrobes-guide', 'practical-beautiful-interior-design', 'paint-for-hot-humid-climate', 'ceramic-vs-porcelain-flooring'],
+    'hofuf'    => ['decoration-hofuf-ahsa', 'decor-company-ahsa', 'finishing-contractor-ahsa', 'gypsum-board-hofuf', 'interior-design-ahsa', 'finishing-price-ahsa'],
+    'jubail'   => ['decoration-company-jubail', 'interior-design-jubail', 'decor-shop-jubail', 'renovation-jubail', 'gypsum-jubail', 'finishing-contractor-jubail'],
+    'mubarraz' => ['finishing-contractor-ahsa', 'kitchen-ahsa', 'wardrobes-ahsa', 'bedroom-decoration-ahsa', 'villa-finishing-ahsa', 'flooring-ahsa'],
+    'dammam'   => ['villa-finishing-dammam', 'gypsum-board-dammam', 'home-finishing-steps', 'wardrobe-materials', 'paint-for-hot-humid-climate', 'ceramic-vs-porcelain-flooring'],
+    'khobar'   => ['gypsum-board-dammam', 'villa-finishing-dammam', 'practical-beautiful-interior-design', 'wardrobe-materials', 'built-in-wardrobes-guide', 'home-finishing-steps'],
   ];
   $relatedSlugs = $cityArticles[$slug] ?? [];
   $relatedArticles = \App\Support\Articles::all()->filter(fn($a) => in_array($a['slug'], $relatedSlugs))->values();

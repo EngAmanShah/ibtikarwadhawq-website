@@ -11,7 +11,8 @@ class InternalLinks
     /** صفحات المدن: slug => [الاسم، المنطقة] */
     public const CITIES = [
         'jubail'   => ['name' => 'الجبيل',  'region' => 'الجبيل الصناعية والمدنية'],
-        'dammam'   => ['name' => 'الدمام',  'region' => 'الدمام والخبر'],
+        'dammam'   => ['name' => 'الدمام',  'region' => 'الدمام والقطيف'],
+        'khobar'   => ['name' => 'الخبر',   'region' => 'الخبر والظهران'],
         'hofuf'    => ['name' => 'الهفوف',  'region' => 'الأحساء'],
         'mubarraz' => ['name' => 'المبرز',  'region' => 'الأحساء'],
     ];
@@ -41,6 +42,7 @@ class InternalLinks
         // "جبس بورد" → الدليل الشامل هو الصفحة الأساسية
         'gypsum-jubail'      => ['/articles/gypsum-board-guide', 'دليل الجبس بورد الشامل', 'لمعرفة أنواع الجبس بورد ومميزاته وعيوبه بالتفصيل، اقرأ'],
         'gypsum-board-hofuf' => ['/articles/gypsum-board-guide', 'دليل الجبس بورد الشامل', 'لمعرفة أنواع الجبس بورد ومميزاته وعيوبه بالتفصيل، اقرأ'],
+        'gypsum-board-dammam' => ['/articles/gypsum-board-guide', 'دليل الجبس بورد الشامل', 'لمعرفة أنواع الجبس بورد ومميزاته وعيوبه بالتفصيل، اقرأ'],
 
         // "خزائن" → دليل الخزائن المدمجة هو الصفحة الأساسية
         'wardrobes-jubail' => ['/articles/built-in-wardrobes-guide', 'دليل خزائن الملابس المدمجة', 'لمقارنة الخامات والتصاميم والأسعار، اقرأ'],
@@ -49,8 +51,8 @@ class InternalLinks
 
     /** المقالات المحلية التي يجب أن يربط إليها كل دليل شامل */
     public const PILLAR_CHILDREN = [
-        'gypsum-board-guide'       => ['gypsum-jubail', 'gypsum-board-hofuf'],
-        'built-in-wardrobes-guide' => ['wardrobes-jubail', 'wardrobes-ahsa'],
+        'gypsum-board-guide'       => ['gypsum-jubail', 'gypsum-board-dammam', 'gypsum-board-hofuf'],
+        'built-in-wardrobes-guide' => ['wardrobes-jubail', 'wardrobes-ahsa', 'wardrobe-materials'],
     ];
 
     /** المدينة التي يخص المقال (من الـ slug) */
@@ -60,7 +62,8 @@ class InternalLinks
             str_contains($slug, 'jubail')   => 'jubail',
             str_contains($slug, 'mubarraz') => 'mubarraz',
             str_contains($slug, 'hofuf'), str_contains($slug, 'ahsa') => 'hofuf',
-            str_contains($slug, 'dammam'), str_contains($slug, 'khobar') => 'dammam',
+            str_contains($slug, 'khobar') => 'khobar',
+            str_contains($slug, 'dammam') => 'dammam',
             default => null,
         };
     }
