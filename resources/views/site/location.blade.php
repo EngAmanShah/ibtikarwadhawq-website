@@ -22,7 +22,7 @@
         <i class="fa-solid fa-chevron-left"></i>
         <span>{{ $city['name'] }}</span>
       </nav>
-      <h1>ديكور {{ $city['name'] }} — تصميم داخلي وتشطيب في {{ $city['region'] }}</h1>
+      <h1>{{ $city['h1'] ?? 'ديكور ' . $city['name'] . ' — تصميم داخلي وتشطيب في ' . $city['region'] }}</h1>
       <p>{{ $city['intro'] }}</p>
       <div class="sp-hero-actions">
         <a class="sp-btn-primary" href="{{ url('/contact') }}"><i class="fa-solid fa-paper-plane"></i> احجز معاينة مجانية في {{ $city['name'] }}</a>
